@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Установить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установить инструменты
+        run: pip install -r requirements.txt
+
+      - name: Проверить Ruff
+        run: ruff check variant_10_warehouse.py
+
+      - name: Проверить сложность Radon
+        run: radon cc variant_10_warehouse.py -s
+
+      - name: Проверить форматирование Black
+        run: black --check variant_10_warehouse.py
